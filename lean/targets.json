@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-020124-92CD-CamassaHolmPeakonLenardDuality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider the generalized Camassa–Holm peakon phase space with momenta and relative positions $q_{ij}=q_i-q_j$. Write $H_r=h^{(r)}/r$ for the normalized Hamiltonian of degree $r$ defined below. Do the two Poisson brackets satisfy the following Lenard identities for every $N\\ge 1$, every phase-space point in every collision-free chamber, every $m\\ge 1$, and all $1\\le i,j,k\\le N$?\n\n$$\n\\{H_{m+1},p_k\\}_{(1)}=\\{H_m,p_k\\}_{(2)},\\qquad\n\\{H_{m+1},q_{ij}\\}_{(1)}=\\{H_m,q_{ij}\\}_{(2)}.\n$$\n\nAvan, Frappat and Ragoucy checked the first three orders and conjectured this relation at arbitrary order.",
+          "title": "Lenard duality at every order for generalized Camassa–Holm peakons",
+          "value": "The identities would link successive Hamiltonians through the two Poisson structures of the generalized peakon model and identify the associated flows on the relative phase space at every order."
+        },
+        "zh": {
+          "statement": "考虑广义 Camassa–Holm 峰子由动量及相对位置 $q_{ij}=q_i-q_j$ 描述的相空间。记 $H_r=h^{(r)}/r$ 为下文定义的 $r$ 阶归一化 Hamilton 量。对每个 $N\\ge 1$、每个无碰撞区域中的每个相空间点、每个 $m\\ge 1$ 及所有 $1\\le i,j,k\\le N$，两套 Poisson 括号是否都满足以下 Lenard 关系？\n\n$$\n\\{H_{m+1},p_k\\}_{(1)}=\\{H_m,p_k\\}_{(2)},\\qquad\n\\{H_{m+1},q_{ij}\\}_{(1)}=\\{H_m,q_{ij}\\}_{(2)}.\n$$\n\nAvan、Frappat 和 Ragoucy 检验了前三阶并猜想该关系对任意阶成立。",
+          "title": "广义 Camassa–Holm 峰子的任意阶 Lenard 对偶关系",
+          "value": "该关系把广义峰子模型的两套 Poisson 结构与相邻阶 Hamilton 量联系起来，确定每一阶在相对相空间中由两种方式产生的流何时相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jean Avan",
+          "Luc Frappat",
+          "Eric Ragoucy"
+        ],
+        "locator": "Section 5.4, PDF page 16, the Lenard duality conjecture in equation (5.27), following the three checks in equation (5.26).",
+        "path": "README.md",
+        "prior_credit": "Avan, Frappat and Ragoucy proposed the arbitrary-order identities and checked the first three orders. They cite the work of Yvette Kosmann-Schwarzbach and Franco Magri for Lenard duality.",
+        "revision": "e17f2dcb4902ce6d7fddf595719d91b0dfb777c6",
+        "sha256": "e696ffc4fdbce37d53c4c0769f21595a781a1e8ceb38c08877aad841d9ed5e28"
+      },
+      "state": "preparing",
+      "target_digest": "10ac4895eacd4a93b7631ad064a25b64f74b24b2397ffed34724ea585b63a515"
+    }
+  }
 }
