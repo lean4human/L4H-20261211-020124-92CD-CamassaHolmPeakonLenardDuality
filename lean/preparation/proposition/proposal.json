@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider the generalized Camassa–Holm peakon phase space with momenta and relative positions $q_{ij}=q_i-q_j$. Write $H_r=h^{(r)}/r$ for the normalized Hamiltonian of degree $r$ defined below. Do the two Poisson brackets satisfy the following Lenard identities for every $N\\ge 1$, every phase-space point in every collision-free chamber, every $m\\ge 1$, and all $1\\le i,j,k\\le N$?",
+      "id": "indices-and-chambers",
+      "lean_fragment": "    ∀ (N : ℕ) (positiveN : 0 < N) (m : ℕ), 0 < m →\n    ∀ (ν γ : ℂ), ν ≠ 0 → γ ≠ 2 → γ ≠ -2 →\n    ∀ (p q : Fin N → ℝ), Function.Injective q →\n      let anchor : Fin N := ⟨0, positiveN⟩\n      let sign (x : ℝ) : ℂ := if 0 < x then 1 else if x < 0 then -1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{aligned}\ns_{ab}&=\\operatorname{sgn}(q_{ab}),&\nd_{ab}&=\\frac{\\nu q_{ab}}{2},\\\\\nA_{ab}&=\\sqrt{p_ap_b}\\sinh d_{ab},&\nT_{ab}&=\\sqrt{p_ap_b}\\cosh d_{ab},&\nS_{ab}&=s_{ab}A_{ab},\\\\\nh^{(r)}&=r\\,\\operatorname{tr}\\!\\left[\\left(T+\\frac{\\gamma}{2}A\\right)(S+A)^{r-1}\\right] && (r\\ge 1).\n\\end{aligned}\n$$\n\nThe trace expansion uses one momentum from each visit to an index in a cyclic product. This gives the polynomial form below, which agrees with the displayed square-root form on positive momenta and defines the Hamiltonians at all real momenta.\n\n$$\nR_{ab}=p_b\\left(\\cosh d_{ab}+\\tfrac{\\gamma}{2}\\sinh d_{ab}\\right),\\qquad\nB_{ab}=p_b(1+s_{ab})\\sinh d_{ab},\\qquad\nH_r=\\operatorname{tr}(RB^{r-1}).",
+      "id": "normalized-hamiltonians",
+      "lean_fragment": "      let sign (x : ℝ) : ℂ := if 0 < x then 1 else if x < 0 then -1 else 0\n      let hamiltonian (r : ℕ) (mom pos : Fin N → ℝ) : ℂ :=\n        let d (a b : Fin N) : ℂ := ν * ((pos a : ℂ) - (pos b : ℂ)) / 2\n        let R : Matrix (Fin N) (Fin N) ℂ := fun a b =>\n          (mom b : ℂ) * (Complex.cosh (d a b) + (γ / 2) * Complex.sinh (d a b))\n        let B : Matrix (Fin N) (Fin N) ℂ := fun a b =>\n          (mom b : ℂ) * (sign (pos a - pos b) + 1) * Complex.sinh (d a b)\n        Matrix.trace (R * B ^ (r - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first bracket is the restriction of the canonical bracket to functions of the momenta and position differences.\n\n$$\n\\{q_a,p_b\\}_{(1)}=\\delta_{ab},\\qquad\n\\{q_a,q_b\\}_{(1)}=\\{p_a,p_b\\}_{(1)}=0.\n$$",
+      "id": "canonical-bracket",
+      "lean_fragment": "      let dp (r : ℕ) (a : Fin N) : ℂ :=\n        deriv (fun t : ℝ => hamiltonian r (Function.update p a t) q) (p a)\n      let dq (r : ℕ) (a : Fin N) : ℂ :=\n        deriv (fun t : ℝ => hamiltonian r p (Function.update q a t)) (q a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{aligned}\nQ_{ab}&=(\\gamma-2)e^{\\nu|q_{ab}|}-(\\gamma+2)e^{-\\nu|q_{ab}|}+4,\\\\\n\\mathcal S_{ab}&=(\\gamma-2)e^{\\nu|q_{ab}|}+(\\gamma+2)e^{-\\nu|q_{ab}|}.\n\\end{aligned}",
+      "id": "quadratic-kernels",
+      "lean_fragment": "      let s (a b : Fin N) : ℂ := sign (q a - q b)\n      let e (a b : Fin N) : ℂ := ν * (↑(abs (q a - q b)) : ℂ)\n      let Q (a b : Fin N) : ℂ :=\n        (γ - 2) * Complex.exp (e a b) - (γ + 2) * Complex.exp (-e a b) + 4\n      let S (a b : Fin N) : ℂ :=\n        (γ - 2) * Complex.exp (e a b) + (γ + 2) * Complex.exp (-e a b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n\\{p_a,p_k\\}_{(2)}&=\\frac{\\nu}{4}s_{ak}p_ap_k(Q_{ak}-4),\\\\\n\\{q_{ab},p_k\\}_{(2)}&=-\\frac{p_k}{4}(\\mathcal S_{ak}-\\mathcal S_{bk}),\\\\\n\\{q_{ab},q_{ij}\\}_{(2)}\n&=-\\frac{1}{4\\nu}(s_{ai}Q_{ai}-s_{bi}Q_{bi}-s_{aj}Q_{aj}+s_{bj}Q_{bj}).\n\\end{aligned}\n$$",
+      "id": "quadratic-coordinate-brackets",
+      "lean_fragment": "      let pp (a k : Fin N) : ℂ :=\n        (ν / 4) * s a k * (p a : ℂ) * (p k : ℂ) * (Q a k - 4)\n      let qp (a b k : Fin N) : ℂ :=\n        -((p k : ℂ) / 4) * (S a k - S b k)\n      let qq (a b i j : Fin N) : ℂ :=\n        -(1 / (4 * ν)) * (s a i * Q a i - s b i * Q b i - s a j * Q a j + s b j * Q b j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both brackets act on these smooth functions by the chain rule and skew symmetry. For the second bracket the independent position coordinates can be taken to be $q_{a1}$ with $a\\ne 1$.",
+      "id": "relative-position-coordinates",
+      "lean_fragment": "      (∀ k : Fin N, dq (m + 1) k =\n        Finset.univ.sum (fun a : Fin N => dp m a * pp a k + dq m a * qp a anchor k)) ∧\n      (∀ i j : Fin N, dp (m + 1) j - dp (m + 1) i =\n        Finset.univ.sum (fun a : Fin N => dp m a * (-qp i j a) + dq m a * qq a anchor i j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\{H_{m+1},p_k\\}_{(1)}=\\{H_m,p_k\\}_{(2)},\\qquad",
+      "id": "momentum-identity",
+      "lean_fragment": "      (∀ k : Fin N, dq (m + 1) k =\n        Finset.univ.sum (fun a : Fin N => dp m a * pp a k + dq m a * qp a anchor k)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\{H_{m+1},q_{ij}\\}_{(1)}=\\{H_m,q_{ij}\\}_{(2)}.",
+      "id": "relative-position-identity",
+      "lean_fragment": "      (∀ i j : Fin N, dp (m + 1) j - dp (m + 1) i =\n        Finset.univ.sum (fun a : Fin N => dp m a * (-qp i j a) + dq m a * qq a anchor i j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e17f2dcb4902ce6d7fddf595719d91b0dfb777c6",
+  "reading": {
+    "en": {
+      "contribution": "A resolution would decide whether both the momentum and relative-position components of the Lenard recursion agree at every positive order throughout the collision-free phase space.",
+      "credit": "Jean Avan, Luc Frappat and Eric Ragoucy proposed the identities and checked the first three orders. They cite Yvette Kosmann-Schwarzbach and Franco Magri for Lenard duality.",
+      "motivation": "The conjecture asks whether successive normalized Hamiltonians generate the same flow through the two Poisson structures on the relative phase space of generalized Camassa–Holm peakons.",
+      "statement": "Consider the generalized Camassa–Holm peakon phase space with momenta and relative positions $q_{ij}=q_i-q_j$. Write $H_r=h^{(r)}/r$ for the normalized Hamiltonian of degree $r$ defined below. Do the two Poisson brackets satisfy the following Lenard identities for every $N\\ge 1$, every phase-space point in every collision-free chamber, every $m\\ge 1$, and all $1\\le i,j,k\\le N$?\n\n$$\n\\{H_{m+1},p_k\\}_{(1)}=\\{H_m,p_k\\}_{(2)},\\qquad\n\\{H_{m+1},q_{ij}\\}_{(1)}=\\{H_m,q_{ij}\\}_{(2)}.\n$$\n\nAvan, Frappat and Ragoucy checked the first three orders and conjectured this relation at arbitrary order.",
+      "title": "Lenard duality at every order for generalized Camassa–Holm peakons"
+    },
+    "zh": {
+      "contribution": "解决这个问题将确定 Lenard 递推的动量分量和相对位置分量是否在各无碰撞区域内对每个正整数阶都一致。",
+      "credit": "Jean Avan、Luc Frappat 和 Eric Ragoucy 提出这两条恒等式并检验了前三阶。他们引用了 Yvette Kosmann-Schwarzbach 和 Franco Magri 关于 Lenard 对偶关系的工作。",
+      "motivation": "这个猜想询问在广义 Camassa–Holm 峰子的相对相空间上，相邻阶归一化 Hamilton 量经两套 Poisson 结构产生的流是否一致。",
+      "statement": "考虑广义 Camassa–Holm 峰子由动量及相对位置 $q_{ij}=q_i-q_j$ 描述的相空间。记 $H_r=h^{(r)}/r$ 为下文定义的 $r$ 阶归一化 Hamilton 量。对每个 $N\\ge 1$、每个无碰撞区域中的每个相空间点、每个 $m\\ge 1$ 及所有 $1\\le i,j,k\\le N$，两套 Poisson 括号是否都满足以下 Lenard 关系？\n\n$$\n\\{H_{m+1},p_k\\}_{(1)}=\\{H_m,p_k\\}_{(2)},\\qquad\n\\{H_{m+1},q_{ij}\\}_{(1)}=\\{H_m,q_{ij}\\}_{(2)}.\n$$\n\nAvan、Frappat 和 Ragoucy 检验了前三阶并猜想该关系对任意阶成立。",
+      "title": "广义 Camassa–Holm 峰子的任意阶 Lenard 对偶关系"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-020124-92CD-CamassaHolmPeakonLenardDuality",
+  "review_scope": {
+    "boundary_cases": "At one particle the anchor exists and the relative coordinate is zero. Equal position indices give the zero observable. At first degree the normalized trace is the sum of momenta. Collisions and the singular or separately treated parameter values are excluded by the stated hypotheses.",
+    "correspondence": {
+      "conclusion": "The two universal equalities compare the canonical action of the next normalized Hamiltonian with the quadratic action of the current one, on each momentum and each relative position.",
+      "correspondence": "Normalizing the source trace removes its factor of the degree. Applying the coordinate brackets by the chain rule gives exactly the two finite sums and canonical derivatives appearing in Lean.",
+      "definitions": "The source defines the canonical bracket in equation (2.4), the translation-quotient quadratic bracket and its kernels in equations (4.9) and (4.10), and the Hamiltonians in equation (5.17).",
+      "hypotheses": "The particle count and order are positive integers. Real momenta and pairwise distinct real positions describe a smooth chamber. The displayed quadratic bracket requires nonzero nu, and section 2.2 sets aside the two degenerate values of gamma.",
+      "reviewer": "site-review-VcVZghuA4i89A6LO9trVLkP16pZLfqDsrDLZGsPGVgI",
+      "scope": "This represents the external authors’ conjecture about the generalized model on the relative phase space and preserves both components of the positive proposition at arbitrary order.",
+      "source_statement": "On PDF page 16, section 5.4, the paragraph headed Lenard duality relations checks the first three order transitions in equation (5.26) and proposes both arbitrary-order identities in equation (5.27)."
+    },
+    "dependencies": "The target uses Mathlib finite sums, complex exponentials and hyperbolic functions, matrix powers and traces, and real one-variable differentiation of complex-valued functions. Its mathematical inputs are the source coordinate brackets and Proposition 5.1.",
+    "domains": "The column-weighted trace gives the same expression for positive real momenta and extends polynomially to all real momenta. At fixed positions both bracket expressions extend holomorphically in gamma and, away from zero, in nu. A real-parameter identity extends by the identity theorem in each parameter.",
+    "nonvacuity": "There is an admissible chamber for every positive particle count by choosing distinct real index values as positions. Unit nu and zero gamma are admissible, arbitrary real momenta are available, and no upper bound is imposed on the positive order.",
+    "preparer": "site-publication-e17f2dcb4902ce6d7fddf595719d91b0dfb777c6",
+    "reviewer": "site-review-VcVZghuA4i89A6LO9trVLkP16pZLfqDsrDLZGsPGVgI",
+    "source_sha256": "e696ffc4fdbce37d53c4c0769f21595a781a1e8ceb38c08877aad841d9ed5e28",
+    "target_digest": "10ac4895eacd4a93b7631ad064a25b64f74b24b2397ffed34724ea585b63a515"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean Avan",
+      "Luc Frappat",
+      "Eric Ragoucy"
+    ],
+    "locator": "Section 5.4, PDF page 16, the Lenard duality conjecture in equation (5.27), following the three checks in equation (5.26).",
+    "path": "README.md",
+    "prior_credit": "Avan, Frappat and Ragoucy proposed the arbitrary-order identities and checked the first three orders. They cite the work of Yvette Kosmann-Schwarzbach and Franco Magri for Lenard duality.",
+    "revision": "e17f2dcb4902ce6d7fddf595719d91b0dfb777c6",
+    "sha256": "e696ffc4fdbce37d53c4c0769f21595a781a1e8ceb38c08877aad841d9ed5e28"
+  },
+  "source_digest": "e696ffc4fdbce37d53c4c0769f21595a781a1e8ceb38c08877aad841d9ed5e28",
+  "sources": {
+    "README.md": {
+      "sha256": "e696ffc4fdbce37d53c4c0769f21595a781a1e8ceb38c08877aad841d9ed5e28"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (N : ℕ) (positiveN : 0 < N) (m : ℕ), 0 < m →\n    ∀ (ν γ : ℂ), ν ≠ 0 → γ ≠ 2 → γ ≠ -2 →\n    ∀ (p q : Fin N → ℝ), Function.Injective q →\n      let anchor : Fin N := ⟨0, positiveN⟩\n      let sign (x : ℝ) : ℂ := if 0 < x then 1 else if x < 0 then -1 else 0\n      let hamiltonian (r : ℕ) (mom pos : Fin N → ℝ) : ℂ :=\n        let d (a b : Fin N) : ℂ := ν * ((pos a : ℂ) - (pos b : ℂ)) / 2\n        let R : Matrix (Fin N) (Fin N) ℂ := fun a b =>\n          (mom b : ℂ) * (Complex.cosh (d a b) + (γ / 2) * Complex.sinh (d a b))\n        let B : Matrix (Fin N) (Fin N) ℂ := fun a b =>\n          (mom b : ℂ) * (sign (pos a - pos b) + 1) * Complex.sinh (d a b)\n        Matrix.trace (R * B ^ (r - 1))\n      let dp (r : ℕ) (a : Fin N) : ℂ :=\n        deriv (fun t : ℝ => hamiltonian r (Function.update p a t) q) (p a)\n      let dq (r : ℕ) (a : Fin N) : ℂ :=\n        deriv (fun t : ℝ => hamiltonian r p (Function.update q a t)) (q a)\n      let s (a b : Fin N) : ℂ := sign (q a - q b)\n      let e (a b : Fin N) : ℂ := ν * (↑(abs (q a - q b)) : ℂ)\n      let Q (a b : Fin N) : ℂ :=\n        (γ - 2) * Complex.exp (e a b) - (γ + 2) * Complex.exp (-e a b) + 4\n      let S (a b : Fin N) : ℂ :=\n        (γ - 2) * Complex.exp (e a b) + (γ + 2) * Complex.exp (-e a b)\n      let pp (a k : Fin N) : ℂ :=\n        (ν / 4) * s a k * (p a : ℂ) * (p k : ℂ) * (Q a k - 4)\n      let qp (a b k : Fin N) : ℂ :=\n        -((p k : ℂ) / 4) * (S a k - S b k)\n      let qq (a b i j : Fin N) : ℂ :=\n        -(1 / (4 * ν)) * (s a i * Q a i - s b i * Q b i - s a j * Q a j + s b j * Q b j)\n      (∀ k : Fin N, dq (m + 1) k =\n        Finset.univ.sum (fun a : Fin N => dp m a * pp a k + dq m a * qp a anchor k)) ∧\n      (∀ i j : Fin N, dp (m + 1) j - dp (m + 1) i =\n        Finset.univ.sum (fun a : Fin N => dp m a * (-qp i j a) + dq m a * qq a anchor i j))\n",
+    "state": "preparing",
+    "target_digest": "10ac4895eacd4a93b7631ad064a25b64f74b24b2397ffed34724ea585b63a515"
+  },
+  "target_id": "proposition"
+}
