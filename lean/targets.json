@@ -24,6 +24,30 @@
           "value": "该关系把广义峰子模型的两套 Poisson 结构与相邻阶 Hamilton 量联系起来，确定每一阶在相对相空间中由两种方式产生的流何时相同。"
         }
       },
+      "review": {
+        "boundary_cases": "At one particle the anchor exists and the relative coordinate is zero. Equal position indices give the zero observable. At first degree the normalized trace is the sum of momenta. Collisions and the singular or separately treated parameter values are excluded by the stated hypotheses.",
+        "correspondence": {
+          "conclusion": "The two universal equalities compare the canonical action of the next normalized Hamiltonian with the quadratic action of the current one, on each momentum and each relative position.",
+          "correspondence": "Normalizing the source trace removes its factor of the degree. Applying the coordinate brackets by the chain rule gives exactly the two finite sums and canonical derivatives appearing in Lean.",
+          "definitions": "The source defines the canonical bracket in equation (2.4), the translation-quotient quadratic bracket and its kernels in equations (4.9) and (4.10), and the Hamiltonians in equation (5.17).",
+          "hypotheses": "The particle count and order are positive integers. Real momenta and pairwise distinct real positions describe a smooth chamber. The displayed quadratic bracket requires nonzero nu, and section 2.2 sets aside the two degenerate values of gamma.",
+          "reviewer": "site-review-VcVZghuA4i89A6LO9trVLkP16pZLfqDsrDLZGsPGVgI",
+          "scope": "This represents the external authors’ conjecture about the generalized model on the relative phase space and preserves both components of the positive proposition at arbitrary order.",
+          "source_statement": "On PDF page 16, section 5.4, the paragraph headed Lenard duality relations checks the first three order transitions in equation (5.26) and proposes both arbitrary-order identities in equation (5.27)."
+        },
+        "dependencies": "The target uses Mathlib finite sums, complex exponentials and hyperbolic functions, matrix powers and traces, and real one-variable differentiation of complex-valued functions. Its mathematical inputs are the source coordinate brackets and Proposition 5.1.",
+        "domains": "The column-weighted trace gives the same expression for positive real momenta and extends polynomially to all real momenta. At fixed positions both bracket expressions extend holomorphically in gamma and, away from zero, in nu. A real-parameter identity extends by the identity theorem in each parameter.",
+        "evidence": {
+          "audit_sha256": "74c7b06d0f5b281272303640c355ac4051da816a820b81bc9009856f1c1ec902",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d6b2416ebd4365f91ac17c91249e0d9aa4f38784f9c761f1f2f7b3ad51e6c005"
+        },
+        "nonvacuity": "There is an admissible chamber for every positive particle count by choosing distinct real index values as positions. Unit nu and zero gamma are admissible, arbitrary real momenta are available, and no upper bound is imposed on the positive order.",
+        "preparer": "site-publication-e17f2dcb4902ce6d7fddf595719d91b0dfb777c6",
+        "reviewer": "site-review-VcVZghuA4i89A6LO9trVLkP16pZLfqDsrDLZGsPGVgI",
+        "source_sha256": "e696ffc4fdbce37d53c4c0769f21595a781a1e8ceb38c08877aad841d9ed5e28",
+        "target_digest": "10ac4895eacd4a93b7631ad064a25b64f74b24b2397ffed34724ea585b63a515"
+      },
       "source": {
         "authors": [
           "Jean Avan",
@@ -36,7 +60,7 @@
         "revision": "e17f2dcb4902ce6d7fddf595719d91b0dfb777c6",
         "sha256": "e696ffc4fdbce37d53c4c0769f21595a781a1e8ceb38c08877aad841d9ed5e28"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "10ac4895eacd4a93b7631ad064a25b64f74b24b2397ffed34724ea585b63a515"
     }
   }
