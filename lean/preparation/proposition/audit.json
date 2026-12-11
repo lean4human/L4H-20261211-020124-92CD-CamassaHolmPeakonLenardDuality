@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One particle is admitted and yields a valid reference index. Equal indices in the position conclusion give the identically zero position difference.",
+      "clause": "indices-and-chambers",
+      "conclusion": "The two order-indexed bracket equalities apply simultaneously at every phase point admitted by these quantifiers and hypotheses.",
+      "definitions": "Real finite functions give the positions and momenta. Injectivity of the position function expresses pairwise different positions and ranges over every smooth ordering chamber.",
+      "dependencies": "The chamber condition keeps signs locally constant for distinct indices. The factor with nu in the denominator in equation (4.9) uses the nonzero assumption.",
+      "hypotheses": "The letters nu and gamma range over complex scalars with nu nonzero and gamma different from both two and minus two. The real nondegenerate parameter cases are included.",
+      "nonvacuity": "Any positive particle count admits distinct real positions, for example their finite index values, and arbitrary real momenta. The real choices one for nu and zero for gamma are allowed.",
+      "quantifiers": "The target quantifies over each positive natural number of particles and each positive natural order, and each momentum and pair of position indices is bound in the two conclusions.",
+      "scope_and_credit": "Section 2.2 sets aside the limiting deformation values. Section 4.2 defines the relative phase space, and section 5.4 asks for the Lenard relation at every order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree one the matrix power is the identity and the normalized Hamiltonian is the sum of the momenta. Diagonal entries of B vanish because each diagonal displacement is zero.",
+      "clause": "normalized-hamiltonians",
+      "conclusion": "Lean uses the trace of R times the power of B with exponent one less than the degree. R supplies the hyperbolic cosine and gamma-weighted hyperbolic sine, while B supplies one plus the sign times the hyperbolic sine.",
+      "definitions": "Equations (2.1) through (2.3) give the sign and the hyperbolic matrix entries. Equation (5.17) gives the trace with a prefactor equal to the degree, which the normalization in equation (5.27) removes.",
+      "dependencies": "The trace identity uses the cyclic products of the entries in equation (5.17). It requires neither a spectral variable nor the conjectured partition coefficients.",
+      "hypotheses": "The square-root expressions agree on positive momenta with the column-weighted matrices. The cyclic trace has one momentum factor per visit to an index, giving the stated polynomial extension to every real momentum.",
+      "nonvacuity": "For one particle with unit momentum the degree-one normalized Hamiltonian evaluates to one. For arbitrary particle count, every finite trace is defined in every chamber.",
+      "quantifiers": "For every positive Hamiltonian degree, the matrices are defined on all pairs of particle indices and the trace sums the diagonal entries of a finite matrix product.",
+      "scope_and_credit": "Avan, Frappat and Ragoucy establish the trace formula in Proposition 5.1. The column-weighted expression records the same normalized Hamiltonian used in their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the relative position indices agree, both partial derivatives in the canonical position component have identical values and cancel.",
+      "clause": "canonical-bracket",
+      "conclusion": "Contracting the coordinate derivatives with the canonical bracket gives the position derivative at the final momentum index and the difference of momentum derivatives at the two position indices.",
+      "definitions": "Equation (2.4) gives the canonical position-momentum Kronecker bracket and zero brackets within each coordinate type. The Lean definitions take one-variable real derivatives of the complex-valued Hamiltonian.",
+      "dependencies": "The restriction to translation-invariant functions is well-defined because the normalized Hamiltonians and the relative position differences depend only on position differences.",
+      "hypotheses": "The injective position tuple lies in an open chamber, so a sufficiently small change of one representative position keeps the sign of every off-diagonal displacement fixed.",
+      "nonvacuity": "The canonical coordinate bracket is nonzero at equal position and momentum indices, for which the Kronecker symbol is one. Collision-free tuples permit each of these derivatives.",
+      "quantifiers": "The partial derivatives are formed at each positive order and for each particle coordinate in the real phase-space representative.",
+      "scope_and_credit": "The canonical coordinate bracket is the one recalled in section 2.1. The order shift imposed on this bracket in the conjecture is specified in equation (5.27).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the diagonal the exponent is zero, Q is zero, and the second kernel is twice gamma. The sign multiplying Q in the same-index position terms is zero.",
+      "clause": "quadratic-kernels",
+      "conclusion": "The negative displacement exponent has a minus coefficient in Q and a plus coefficient in the second kernel. The constant four occurs only in Q.",
+      "definitions": "Lean first takes the absolute value of the real displacement, then multiplies its complex cast by nu. The two exponential terms and the constant in Q match equation (4.10).",
+      "dependencies": "The signs use the real order of the representative positions. The absolute displacement and its negative determine the two complex exponentials without a complex ordering.",
+      "hypotheses": "Each kernel is defined at the diagonal as well as at separated positions. Nondegeneracy of the parameter is used by the bracket containing the inverse of nu.",
+      "nonvacuity": "Admitted chambers with at least two distinct positions supply both off-diagonal and diagonal kernel evaluations without any exceptional denominator in the kernels.",
+      "quantifiers": "Both kernels are evaluated for every ordered pair of finite particle indices appearing in the coordinate brackets.",
+      "scope_and_credit": "These are the authors’ coordinate kernels in equation (4.10). The second kernel is distinguished typographically from the sign-weighted matrix in equation (2.3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When either relative position is identically zero, its kernel differences cancel. The diagonal momentum bracket vanishes because its sign is zero.",
+      "clause": "quadratic-coordinate-brackets",
+      "conclusion": "The expressions named pp, qp and qq return the brackets in the order momentum then momentum, relative position then momentum, and relative position then relative position.",
+      "definitions": "The momentum pair uses nu over four and Q minus four, the mixed bracket uses the difference of the second kernel and a negative momentum factor, and the relative position pair uses the alternating sum in equation (4.9).",
+      "dependencies": "The summands use these expressions through skew symmetry and the chain rule on the translation quotient. They require no quadratic bracket on an absolute position coordinate.",
+      "hypotheses": "The nonzero complex parameter nu permits division by four times nu. Injective real positions give the prescribed signs and leave the diagonal sign equal to zero.",
+      "nonvacuity": "For two distinct positions the mixed coefficients use the gap kernel together with its diagonal value. The formula permits arbitrary momenta including nonzero values.",
+      "quantifiers": "The coordinate brackets are available for all momentum indices and all pairs defining a relative position, with repeated indices interpreted through the coordinate differences.",
+      "scope_and_credit": "All three expressions come from section 4.2, equation (4.9), under relabelling of its dummy particle indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The anchor summand for the position derivative always has zero coefficient because the relative position of the anchor to itself is identically zero.",
+      "clause": "relative-position-coordinates",
+      "conclusion": "The second bracket contractions use the derivative at each representative position multiplied by the bracket of that index’s relative position to the anchor with the final observable.",
+      "definitions": "With the first particle as anchor, varying one non-anchor representative position with the anchor fixed varies just its corresponding relative coordinate. Lean index zero represents that first particle.",
+      "dependencies": "The mixed bracket changes sign when the final observable is a relative position and the differentiated variable is a momentum. The relative coordinate sums follow from equation (4.9).",
+      "hypotheses": "Translation invariance of the Hamiltonian makes its derivative with respect to a non-anchor representative position equal to the derivative in the corresponding relative coordinate at a fixed anchor.",
+      "nonvacuity": "A positive number of particles provides the anchor even at one particle. With two particles there is also a genuine independent relative-position coordinate.",
+      "quantifiers": "For each chosen final observable, the chain rule sums over every momentum index and over the non-anchor representative position indices.",
+      "scope_and_credit": "Section 4.2 bases the generalized quadratic structure on the quotient by simultaneous translations. Choosing the first particle as origin gives coordinates on that quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one particle the position derivative is zero and the only quadratic momentum and relative position coefficients in this component vanish.",
+      "clause": "momentum-identity",
+      "conclusion": "The momentum equality in the first conjunct is the first equality of equation (5.27), with the Hamiltonian in the first slot on both sides.",
+      "definitions": "Both sides use the degree-normalized Hamiltonians. The canonical momentum component is the derivative in the corresponding representative position, and the quadratic component is the chain-rule sum.",
+      "dependencies": "The quadratic sum combines momentum derivatives with the momentum bracket and representative position derivatives with the anchored mixed bracket.",
+      "hypotheses": "The canonical side evaluates order m plus one and the quadratic side evaluates order m, with the same phase point, the same momentum index and the same parameters.",
+      "nonvacuity": "For multiple particles every momentum index is tested in each chamber, including points with nonzero distinct momenta and nondegenerate real parameters.",
+      "quantifiers": "For every positive order and every admissible phase point and parameter choice, the first conjunct applies to each momentum index.",
+      "scope_and_credit": "The authors verify the first three order transitions in equation (5.26) and conjecture the momentum equality at arbitrary order in equation (5.27).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal final indices cause both sides to vanish, so their inclusion preserves the scope of the source formulation with distinct indices.",
+      "clause": "relative-position-identity",
+      "conclusion": "The relative-position equality in the second conjunct is the second equality of equation (5.27), with the same slot orientation for the normalized Hamiltonians.",
+      "definitions": "The canonical bracket with the first position minus the second gives the momentum derivative at the second index minus the derivative at the first. The quadratic mixed term has the opposite order of coordinates from qp.",
+      "dependencies": "The position contraction combines momentum derivatives with negative qp and representative position derivatives with qq in the anchored relative coordinates.",
+      "hypotheses": "The two sides use the same position difference and parameter choices. The first bracket uses order m plus one and the second uses order m.",
+      "nonvacuity": "For example two particles have a nonzero relative displacement in every chamber, and both orientations of that genuine coordinate are tested.",
+      "quantifiers": "For each positive order, the second conjunct applies to both independently quantified position indices at every admissible phase-space point.",
+      "scope_and_credit": "The first three transitions appear in equation (5.26). Equation (5.27) is the authors’ proposal for this same relative-position relation at arbitrary order.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d6b2416ebd4365f91ac17c91249e0d9aa4f38784f9c761f1f2f7b3ad51e6c005",
+  "repository": "lean4human/L4H-20261211-020124-92CD-CamassaHolmPeakonLenardDuality",
+  "reviewer_operation": "site-review-VcVZghuA4i89A6LO9trVLkP16pZLfqDsrDLZGsPGVgI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 5.4 equation (5.27) has two components, one for every momentum and one for every relative position. The frozen proposition includes both and takes the next-degree normalized Hamiltonian in the canonical bracket and the current-degree normalized Hamiltonian in the quadratic bracket. It ranges over every positive particle count and order, each smooth collision-free chamber, and the generalized nondegenerate parameters. The source coordinate formulas and the Hamiltonian trace give the anchored chain-rule expressions in Lean. The trace agreements on positive momenta extend polynomially, and any real-parameter identity extends holomorphically in each deformation parameter on the indicated domains. The first three transitions in equation (5.26) give the provenance for the conjecture. The partition expansion in Conjecture 5.2 poses a separate question about transfer matrices.",
+  "source_digest": "e696ffc4fdbce37d53c4c0769f21595a781a1e8ceb38c08877aad841d9ed5e28",
+  "target_id": "proposition"
+}
